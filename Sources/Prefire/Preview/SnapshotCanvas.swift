@@ -107,9 +107,19 @@ final class SnapshotCanvas {
 
         if safeArea == .zero {
             view.frame.origin = CGPoint(x: offscreen, y: offscreen)
+            if drawHierarchyInKeyWindow {
+                // A Liquid Glass effect draws its backdrop as the render server last saw it: in the first draw after
+                // the move, that was sometimes still the previous position, and a glass card came out with a gray
+                // band. A first draw lets the backdrop catch up with the new position.
+                _ = render()
+            }
         }
 
-        return UIGraphicsImageRenderer(bounds: view.bounds, format: .init(for: traits)).image { context in
+        return render()
+    }
+
+    private func render() -> UIImage {
+        UIGraphicsImageRenderer(bounds: view.bounds, format: .init(for: traits)).image { context in
             if drawHierarchyInKeyWindow {
                 view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
             } else {
