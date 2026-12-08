@@ -1,7 +1,6 @@
 import Prefire
 import SwiftUI
 
-/// A list on a Liquid Glass card, the way a popover menu draws on iOS 26.
 struct GlassCardView: View {
     var body: some View {
         ScrollView {

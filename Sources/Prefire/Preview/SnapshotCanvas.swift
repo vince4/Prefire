@@ -108,9 +108,6 @@ final class SnapshotCanvas {
         if safeArea == .zero {
             view.frame.origin = CGPoint(x: offscreen, y: offscreen)
             if drawHierarchyInKeyWindow {
-                // A Liquid Glass effect draws its backdrop as the render server last saw it: in the first draw after
-                // the move, that was sometimes still the previous position, and a glass card came out with a gray
-                // band. A first draw lets the backdrop catch up with the new position.
                 _ = render()
             }
         }
